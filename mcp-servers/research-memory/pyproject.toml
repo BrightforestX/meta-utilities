@@ -50,6 +50,4 @@ dev-dependencies = [
   "pytest-asyncio",
 ]
 
-[tool.pytest.ini_options]
-asyncio_mode = "auto"
-testpaths = ["tests"]
+# Repo-root pytest (pyproject.toml) collects tests/test_research_memory_mcp.py for this package.

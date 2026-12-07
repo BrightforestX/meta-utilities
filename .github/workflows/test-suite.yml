@@ -1,0 +1,31 @@
+name: test suite
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  unit-contract-formal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install packages under test
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest pytest-asyncio
+          python -m pip install -e ./mcp-servers/deep-research
+          python -m pip install -e ./mcp-servers/research-memory
+          python -m pip install -e ./mcp-servers/batch-orchestrator
+          python -m pip install -e ./mcp-servers/scenario-research
+
+      - name: Run unified test suite (pytest + formal smokes)
+        run: bash scripts/run_test_suite.sh

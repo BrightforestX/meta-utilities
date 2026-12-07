@@ -9,6 +9,10 @@ Business rules live under `formal/midspiral/*.yaml` and are checked with `script
 Executable specs live under `formal/quint/*.qnt`. Validate with:
 
 ```bash
+# All specs at once (CI + local):
+bash scripts/verify_quint_specs.sh
+
+# Or individually:
 quint typecheck formal/quint/counter.qnt
 # or
 npx @informalsystems/quint typecheck formal/quint/mutex.qnt
