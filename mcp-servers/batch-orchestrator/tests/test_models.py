@@ -84,6 +84,25 @@ def test_load_example_manifest():
     assert manifest.defaults.provider == "perplexity"
 
 
+def test_load_research_deep_pipeline_manifest():
+    """Dogfood manifest from deep-research enhancement plan (6-job DAG)."""
+    pipeline = (
+        Path(__file__).resolve().parents[3]
+        / "templates"
+        / "batch"
+        / "jobs.research-deep-pipeline.yaml"
+    )
+    if not pipeline.exists():
+        pytest.skip("research-deep-pipeline manifest not found")
+    manifest = load_manifest(pipeline)
+    assert len(manifest.jobs) >= 6
+    types = {j.type for j in manifest.jobs}
+    assert "deep_research_pipeline" in types
+    assert "inference" in types
+    order = topological_order(manifest.jobs)
+    assert order.index("planner") < order.index("parallel-deep")
+
+
 def test_resolved_defaults():
     job = Job(id="j", type="inference", prompt="test", provider="grok", mode="batch")
     defaults = DefaultsConfig()

@@ -13,7 +13,8 @@ module smoke {
 }
 Q
 fi
-grep -q 'module smoke' "$QNT"
+# Any Quint spec defines a top-level module (smoke.qnt, counter.qnt, mutex.qnt, …).
+grep -qE '^module ' "$QNT"
 if command -v quint >/dev/null; then
   quint typecheck "$QNT"
 else

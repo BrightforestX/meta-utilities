@@ -76,7 +76,8 @@ flowchart TD
 ## Dogfood Loops (Observed in Phase 3)
 
 - Pre-store artifact via `research-memory` CLI (or direct) containing "Weaviate + turbovec" notes.
-- `python -m pytest tests/test_deep_research_mcp.py tests/test_deep_research_hooks.py tests/test_research_metrics.py -q` (all green).
+- `bash scripts/run_test_suite.sh` (repo-wide unit/contract + formal smokes), or
+  `python3 -m pytest tests/test_deep_research_mcp.py tests/test_deep_research_hooks.py tests/test_research_metrics.py -q`.
 - Enhanced deep-research call (with mocks or real keys) on "completion of 2026-06-04 deep research enhancement plan" surfaces prior turbovec/Weaviate RAG work in rag_context, uses firecrawl mock grounding, compress reduces tokens, ratchet (via batch) keeps only verified improved sections.
 - `meta-batch validate templates/batch/jobs.research-deep-pipeline.yaml` passes.
 - `scripts/measure_research_metrics.py --text "..." --prior docs/gap-analysis.md` shows pass_rate >0.5, recall >0, reduction %.

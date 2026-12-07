@@ -29,11 +29,12 @@ _mcp_dir = str((Path(__file__).parent.parent / "mcp-servers" / "deep-research").
 if _mcp_dir not in sys.path:
     sys.path.insert(0, _mcp_dir)
 
-from deep_research_mcp import deep_research as _deep_tool
+from deep_research_mcp import deep_research as _deep_tool, list_supported_providers as _lsp_tool
 
 # Unwrap fastmcp FunctionTool to get the raw async def for direct unit testing.
 # (The decorator registers the tool but stores original at .fn; we call the raw for TDD isolation.)
 deep_research = _deep_tool.fn if hasattr(_deep_tool, "fn") else _deep_tool
+list_supported_providers = _lsp_tool.fn if hasattr(_lsp_tool, "fn") else _lsp_tool
 
 
 def _make_fake_completion(report_text: str = "Stub deep research report for RAG hook TDD test. Citations would be here.") -> MagicMock:
@@ -109,6 +110,16 @@ def test_deep_research_rag_params_passthrough_no_break_existing_calls():
     asyncio.run(_run())
 
 
+def test_list_supported_providers_documents_matrix():
+    meta = list_supported_providers()
+    assert meta["recommended"] == "perplexity"
+    providers = meta["providers"]
+    assert set(providers) >= {"perplexity", "grok", "openai"}
+    assert providers["perplexity"]["model"] == "sonar-deep-research"
+    assert "high" in providers["perplexity"]["reasoning_effort_support"]
+
+
 if __name__ == "__main__":
     # Allow direct python tests/test_...py execution (also exercises)
     test_deep_research_rag_params_passthrough_no_break_existing_calls()
+    test_list_supported_providers_documents_matrix()
